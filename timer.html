@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>귀여운 카운트다운 타이머</title>
+  <style>
+    body {
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      height:100vh; background:#fef6e4; font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+    }
+    h1 {
+      color:#ff6b6b; margin-bottom:20px;
+    }
+    #timer {
+      font-size:5em; font-weight:bold; color:#4d96ff;
+      margin:20px 0; padding:20px 40px; border-radius:30px;
+      background:#fff; box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .controls {
+      display:flex; gap:10px; margin-top:20px;
+    }
+    input {
+      width:60px; padding:8px; border-radius:10px; border:2px solid #4d96ff;
+      text-align:center; font-size:1.2em;
+    }
+    button {
+      padding:10px 20px; border:none; border-radius:20px;
+      background:#ffb703; color:#fff; font-size:1em; font-weight:bold;
+      cursor:pointer; transition:0.2s;
+    }
+    button:hover {
+      background:#fb8500;
+    }
+  </style>
+</head>
+<body>
+  <h1>⏰ 귀여운 카운트다운 타이머</h1>
+
+  <div>
+    <input type="number" id="minutes" placeholder="분" min="0"> :
+    <input type="number" id="seconds" placeholder="초" min="0" max="59">
+  </div>
+
+  <div id="timer">00:00</div>
+
+  <div class="controls">
+    <button onclick="startTimer()">▶ 시작</button>
+    <button onclick="resetTimer()">⏹ 리셋</button>
+  </div>
+
+  <script>
+    let countdown;
+    let timeLeft = 0;
+
+    function startTimer() {
+      clearInterval(countdown);
+
+      let mins = parseInt(document.getElementById("minutes").value) || 0;
+      let secs = parseInt(document.getElementById("seconds").value) || 0;
+      timeLeft = mins * 60 + secs;
+
+      if (timeLeft <= 0) return;
+
+      updateDisplay();
+      countdown = setInterval(() => {
+        timeLeft--;
+        updateDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          document.getElementById("timer").textContent = "🎉 끝!";
+        }
+      }, 1000);
+    }
+
+    function updateDisplay() {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      document.getElementById("timer").textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    function resetTimer() {
+      clearInterval(countdown);
+      document.getElementById("timer").textContent = "00:00";
+    }
+  </script>
+</body>
+</html>
